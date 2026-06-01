@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPC / SSCC Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">RFID · EPC · SSCC</p>
+      <h1>EPC / SSCC Converter</h1>
+      <p class="subtitle">
+        Convert, validate and analyze SSCC-18 and EPC SSCC-96 HEX values directly in your browser.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Analyzer</h2>
+          <p>Paste an SSCC-18 or EPC SSCC-96 HEX value and let the tool detect it.</p>
+        </div>
+        <button id="loadDemoBtn" type="button">Load demo</button>
+      </div>
+
+      <label for="analyzerInput">Input</label>
+      <textarea id="analyzerInput" placeholder="Example SSCC: 123456789012345675&#10;Example EPC HEX: 31148F2B3871528987000000"></textarea>
+
+      <div class="grid">
+        <div>
+          <label for="companyPrefixLength">GS1 Company Prefix Length</label>
+          <select id="companyPrefixLength">
+            <option value="6">6 digits</option>
+            <option value="7" selected>7 digits</option>
+            <option value="8">8 digits</option>
+            <option value="9">9 digits</option>
+            <option value="10">10 digits</option>
+            <option value="11">11 digits</option>
+            <option value="12">12 digits</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterValue">EPC Filter Value</label>
+          <select id="filterValue">
+            <option value="0" selected>0 - All others</option>
+            <option value="1">1 - Point of Sale trade item</option>
+            <option value="2">2 - Full case for transport</option>
+            <option value="3">3 - Reserved / mixed use</option>
+            <option value="4">4 - Inner pack</option>
+            <option value="5">5 - Reserved</option>
+            <option value="6">6 - Unit load</option>
+            <option value="7">7 - Unit inside trade item</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="analyzeBtn" type="button" class="primary">Analyze / Convert</button>
+        <button id="clearBtn" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Results</h2>
+      <div id="statusBox" class="status neutral">Waiting for input.</div>
+
+      <div class="results">
+        <div class="result-row">
+          <span>Detected type</span>
+          <code id="detectedType">-</code>
+        </div>
+        <div class="result-row">
+          <span>SSCC-18</span>
+          <code id="ssccOutput">-</code>
+        </div>
+        <div class="result-row">
+          <span>EPC SSCC-96 HEX</span>
+          <code id="epcOutput">-</code>
+        </div>
+        <div class="result-row">
+          <span>Check digit</span>
+          <code id="checkDigitOutput">-</code>
+        </div>
+        <div class="result-row">
+          <span>GS1 Company Prefix</span>
+          <code id="companyPrefixOutput">-</code>
+        </div>
+        <div class="result-row">
+          <span>Serial Reference</span>
+          <code id="serialReferenceOutput">-</code>
+        </div>
+        <div class="result-row">
+          <span>Filter value</span>
+          <code id="filterOutput">-</code>
+        </div>
+        <div class="result-row">
+          <span>Partition</span>
+          <code id="partitionOutput">-</code>
+        </div>
+        <div class="result-row">
+          <span>EPC Pure Identity URI</span>
+          <code id="pureUriOutput">-</code>
+        </div>
+        <div class="result-row">
+          <span>EPC Tag URI</span>
+          <code id="tagUriOutput">-</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="card info">
+      <h2>Notes</h2>
+      <p>
+        SSCC-18 check digits are validated and recalculated. EPC SSCC-96 does not store the SSCC check digit directly.
+      </p>
+      <p>
+        When converting from SSCC to EPC, select the correct GS1 Company Prefix length. Without that value, the partition cannot be determined safely.
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
